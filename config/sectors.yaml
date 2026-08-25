@@ -1,0 +1,57 @@
+# Sector -> ticker universe config.
+# This is the ONLY place you edit to add a new sector or stock -
+# same pattern as your payer-config-driven Airflow DAGs at work.
+# NSE tickers need the ".NS" suffix for yfinance.
+
+sectors:
+  it_services:
+    display_name: "IT Services"
+    tickers:
+      - TCS.NS
+      - INFY.NS
+      - HCLTECH.NS
+      - WIPRO.NS
+      - TECHM.NS
+
+  banking:
+    display_name: "Banking & Financial Services"
+    tickers:
+      - HDFCBANK.NS
+      - ICICIBANK.NS
+      - SBIN.NS
+      - KOTAKBANK.NS
+      - AXISBANK.NS
+
+  energy:
+    display_name: "Energy & Power"
+    tickers:
+      - RELIANCE.NS
+      - NTPC.NS
+      - POWERGRID.NS
+      - ONGC.NS
+      - TATAPOWER.NS
+
+  infrastructure:
+    display_name: "Infrastructure & Capital Goods"
+    tickers:
+      - LT.NS
+      - ADANIPORTS.NS
+      - ULTRACEMCO.NS
+      - SIEMENS.NS
+
+  pharma:
+    display_name: "Pharmaceuticals"
+    tickers:
+      - SUNPHARMA.NS
+      - DRREDDY.NS
+      - CIPLA.NS
+      - DIVISLAB.NS
+
+# Scoring weights - tune without touching agent code
+scoring:
+  weights:
+    fundamental_score: 0.5
+    peer_relative_value: 0.2
+    macro_signal: 0.15
+    revenue_growth_trend: 0.15
+  shortlist_threshold: 0.7
