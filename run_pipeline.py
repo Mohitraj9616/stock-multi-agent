@@ -25,12 +25,12 @@ def main():
     print(f"Macro signal: {macro.signal}  (score: {macro.to_numeric()})")
     print(f"Macro reasoning: {macro.reasoning}\n")
 
-    print(f"{'Ticker':<15}{'Company':<35}{'Fund.':<8}{'Peer':<8}{'RevGr':<8}{'Macro':<8}{'Composite':<10}{'Shortlisted'}")
-    print("-" * 100)
+    print(f"{'Ticker':<15}{'Company':<32}{'Fund.':<7}{'Peer':<7}{'RevGr':<7}{'Macro':<7}{'Data%':<7}{'Composite':<10}{'Shortlisted'}")
+    print("-" * 105)
     for s in result["scored_stocks"]:
-        print(f"{s['ticker']:<15}{s['company_name'][:33]:<35}"
-              f"{s['fundamental_score']:<8}{s['peer_relative_value']:<8}{s['revenue_growth_trend']:<8}"
-              f"{s['macro_score']:<8}{s['composite_score']:<10}{'YES' if s['shortlisted'] else ''}")
+        print(f"{s['ticker']:<15}{s['company_name'][:30]:<32}"
+              f"{s['fundamental_score']:<7}{s['peer_relative_value']:<7}{s['revenue_growth_trend']:<7}"
+              f"{s['macro_score']:<7}{s['data_completeness']:<7}{s['composite_score']:<10}{'YES' if s['shortlisted'] else ''}")
 
     print(f"\n{len(result['shortlist'])} stock(s) shortlisted out of {len(result['scored_stocks'])} analyzed.")
 

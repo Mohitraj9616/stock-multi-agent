@@ -26,11 +26,14 @@ def compute_peer_comparison(
     sector_avg_pe = round(mean(peer_pes), 2) if peer_pes else None
     sector_avg_margin = round(mean(peer_margins), 2) if peer_margins else None
 
+    pe_vs_sector_ratio = None
     relative_valuation = None
     if target.pe_ratio is not None and sector_avg_pe:
-        if target.pe_ratio < sector_avg_pe * 0.85:
+        pe_vs_sector_ratio = round(target.pe_ratio / sector_avg_pe, 3)
+        # Label is derived from the same ratio the score uses - just a human-readable view of it
+        if pe_vs_sector_ratio < 0.85:
             relative_valuation = "undervalued"
-        elif target.pe_ratio > sector_avg_pe * 1.15:
+        elif pe_vs_sector_ratio > 1.15:
             relative_valuation = "overvalued"
         else:
             relative_valuation = "fair"
@@ -41,5 +44,6 @@ def compute_peer_comparison(
         peer_tickers=[p.ticker for p in peers],
         sector_avg_pe=sector_avg_pe,
         sector_avg_net_margin=sector_avg_margin,
+        pe_vs_sector_ratio=pe_vs_sector_ratio,
         relative_valuation=relative_valuation,
     )

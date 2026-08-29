@@ -1,44 +1,96 @@
 """
 Converts fundamental metrics + peer comparison into normalized 0-1 score
-components. This is deliberately pure arithmetic, no LLM - the same
-principle as your CMS risk model coefficient weighting: scoring logic
-should be transparent, debuggable, and auditable, not a black-box LLM
-judgment call for something that's fundamentally a numeric comparison.
+components. Pure arithmetic, no LLM - same principle as your CMS risk
+model coefficient weighting: scoring should be transparent and auditable.
 
-Each component is intentionally simple and tunable. Treat these
-thresholds as a starting point to refine once you have opinions about
-what "good" looks like for your own strategy - they are not a
-universal truth about markets.
+v2 changes from the first pass:
+- peer-relative-value and revenue-growth are now continuous, not bucketed
+  (a stock 2% cheaper than sector avg no longer scores identically to
+  one 40% cheaper)
+- ROE is now part of the fundamental score (was fetched but unused)
+- missing/incomplete data now scales the score DOWN instead of quietly
+  defaulting to a neutral 0.5 - "we don't know" is not "average"
 """
 
 from models.fundamentals import FundamentalMetrics, PeerComparison
 
+# Required fields for a "complete" fundamentals record - used for the
+# data-completeness penalty. Extend this list if you add more fetched fields.
+REQUIRED_FIELDS = ["eps", "pe_ratio", "revenue_growth_yoy", "net_profit_margin", "roe"]
+
+
+def data_completeness(metrics: FundamentalMetrics) -> float:
+    """Fraction (0-1) of required fundamental fields that are actually present."""
+    present = sum(1 for f in REQUIRED_FIELDS if getattr(metrics, f, None) is not None)
+    return round(present / len(REQUIRED_FIELDS), 3)
+
 
 def score_fundamentals(metrics: FundamentalMetrics) -> float:
     """
-    Basic quality score from EPS, net margin. Returns 0-1.
-    (P/E is handled separately via peer_relative_value, since P/E only
-    makes sense relative to peers/sector, not in isolation.)
+    Quality score from EPS sign, net margin, and ROE.
+    EPS stays binary (positive/negative) since the absolute value isn't
+    comparable across stocks at different price levels - margin and ROE
+    carry the real signal here.
     """
-    if metrics.eps is None or metrics.net_profit_margin is None:
-        return 0.5  # neutral default when data is missing - don't let a gap silently zero out a stock
+    eps_score = 1.0 if (metrics.eps is not None and metrics.eps > 0) else 0.0
 
-    eps_score = 1.0 if metrics.eps > 0 else 0.0
+    # Net margin: 0% -> 0.0, 20%+ -> 1.0, linear
+    margin_score = _linear_scale(metrics.net_profit_margin, low=0, high=20)
 
-    # Net margin: 0% -> 0.0, 20%+ -> 1.0, linear between
-    margin_score = max(0.0, min(1.0, metrics.net_profit_margin / 20.0))
+    # ROE: 0% -> 0.0, 20%+ -> 1.0, linear. 20% ROE is a common "excellent" threshold.
+    roe_score = _linear_scale(metrics.roe, low=0, high=20)
 
-    return round((eps_score * 0.4) + (margin_score * 0.6), 3)
+    raw = (eps_score * 0.2) + (margin_score * 0.4) + (roe_score * 0.4)
+    return round(raw, 3)
 
 
 def score_peer_relative_value(peer_comparison: PeerComparison) -> float:
-    """Undervalued relative to sector -> higher score."""
-    mapping = {"undervalued": 1.0, "fair": 0.6, "overvalued": 0.2}
-    return mapping.get(peer_comparison.relative_valuation, 0.5)
+    """
+    Continuous score from the P/E-vs-sector-average ratio, centered at 0.5
+    for "fair" (ratio == 1.0). Cheaper than peers -> higher score.
+
+    ratio 0.5 (50% cheaper than sector avg) -> 1.0
+    ratio 1.0 (in line with sector avg)     -> 0.5
+    ratio 1.5+ (50% pricier than sector avg)-> 0.0
+    """
+    ratio = peer_comparison.pe_vs_sector_ratio
+    if ratio is None:
+        return 0.4  # slightly below neutral - we couldn't verify valuation, don't reward that
+
+    score = 1.5 - ratio
+    return round(max(0.0, min(1.0, score)), 3)
 
 
 def score_revenue_growth(metrics: FundamentalMetrics) -> float:
-    """0% growth -> 0.0, 20%+ YoY -> 1.0, linear between. Negative growth floors at 0."""
-    if metrics.revenue_growth_yoy is None:
-        return 0.5
-    return round(max(0.0, min(1.0, metrics.revenue_growth_yoy / 20.0)), 3)
+    """
+    Continuous score with a wider window than a hard 0/20 cutoff, so
+    moderate decline and severe decline aren't both flattened to 0:
+
+    -10% YoY or worse -> 0.0
+      0% YoY           -> ~0.29
+    +25% YoY or better -> 1.0
+    """
+    return _linear_scale(metrics.revenue_growth_yoy, low=-10, high=25)
+
+
+def apply_completeness_penalty(raw_composite: float, metrics: FundamentalMetrics) -> tuple[float, float]:
+    """
+    Scale the composite score down proportionally to missing data, floored
+    at 0.3x so a single missing field (e.g. ROE not reported this quarter)
+    doesn't unfairly gut an otherwise well-covered stock, while a mostly-
+    empty record gets meaningfully penalized rather than defaulted to average.
+
+    Returns (adjusted_score, completeness) so callers can display both.
+    """
+    completeness = data_completeness(metrics)
+    multiplier = max(0.3, completeness)
+    return round(raw_composite * multiplier, 3), completeness
+
+
+def _linear_scale(value, low: float, high: float) -> float:
+    """Map value linearly onto 0-1 between [low, high], clamped at both ends.
+    Returns 0.0 (not a neutral default) when value is missing - missing data
+    should never score the same as a verified-average result."""
+    if value is None:
+        return 0.0
+    return round(max(0.0, min(1.0, (value - low) / (high - low))), 3)

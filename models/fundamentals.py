@@ -33,7 +33,8 @@ class PeerComparison(BaseModel):
     peer_tickers: list[str]
     sector_avg_pe: Optional[float] = None
     sector_avg_net_margin: Optional[float] = None
-    relative_valuation: Optional[str] = None   # "undervalued" / "fair" / "overvalued" - filled by agent, not this layer
+    pe_vs_sector_ratio: Optional[float] = None   # target P/E ÷ sector avg P/E - raw ratio, not bucketed
+    relative_valuation: Optional[str] = None      # human-readable label derived FROM the ratio, for display only
 
 
 class FundamentalFetchError(BaseModel):

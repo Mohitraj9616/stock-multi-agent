@@ -11,7 +11,12 @@ import logging
 from config.loader import get_sector_tickers, get_scoring_weights
 from data.fetch_fundamentals import fetch_sector_fundamentals
 from data.peer_comparison import compute_peer_comparison
-from data.scoring import score_fundamentals, score_peer_relative_value, score_revenue_growth
+from data.scoring import (
+    score_fundamentals,
+    score_peer_relative_value,
+    score_revenue_growth,
+    apply_completeness_penalty,
+)
 from agents.macro_agent import get_macro_signal
 from models.fundamentals import FundamentalMetrics
 from graphs.state import PipelineState, ScoredStock
@@ -42,14 +47,16 @@ def fetch_macro_node(state: PipelineState) -> dict:
 def score_node(state: PipelineState) -> dict:
     """
     Combine fundamental + peer + macro signals into a composite score
-    per stock, using weights from sectors.yaml. Fully deterministic -
-    no LLM call in this node, matching the same "config-driven, not
-    LLM-guessed" scoring principle as your CMS risk-model weighting.
+    per stock, using the sector's scoring_profile weights from
+    sectors.yaml, then apply a data-completeness penalty. Fully
+    deterministic - no LLM call in this node.
     """
-    weights = get_scoring_weights()["weights"]
-    threshold = get_scoring_weights()["shortlist_threshold"]
+    scoring_config = get_scoring_weights(state["sector"])
+    weights = scoring_config["weights"]
+    threshold = scoring_config["shortlist_threshold"]
+    logger.info(f"Using scoring profile '{scoring_config['profile_used']}' for sector '{state['sector']}'")
 
-    macro_score = state["macro_signal"].to_numeric() if state.get("macro_signal") else 0.5
+    macro_score = state["macro_signal"].to_numeric() if state.get("macro_signal") else 0.0
 
     scored: list[ScoredStock] = []
     successes = [r for r in state["fundamentals_results"] if isinstance(r, FundamentalMetrics)]
@@ -61,13 +68,14 @@ def score_node(state: PipelineState) -> dict:
         peer_relative_value = score_peer_relative_value(peer_comparison)
         revenue_growth_trend = score_revenue_growth(metrics)
 
-        composite = (
+        raw_composite = (
             fundamental_score * weights["fundamental_score"]
             + peer_relative_value * weights["peer_relative_value"]
             + macro_score * weights["macro_signal"]
             + revenue_growth_trend * weights["revenue_growth_trend"]
         )
-        composite = round(composite, 3)
+
+        composite, completeness = apply_completeness_penalty(raw_composite, metrics)
 
         scored.append(ScoredStock(
             ticker=metrics.ticker,
@@ -76,6 +84,7 @@ def score_node(state: PipelineState) -> dict:
             peer_relative_value=peer_relative_value,
             revenue_growth_trend=revenue_growth_trend,
             macro_score=macro_score,
+            data_completeness=completeness,
             composite_score=composite,
             shortlisted=composite >= threshold,
             metrics=metrics,

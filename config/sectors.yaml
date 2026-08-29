@@ -6,6 +6,7 @@
 sectors:
   it_services:
     display_name: "IT Services"
+    scoring_profile: growth
     tickers:
       - TCS.NS
       - INFY.NS
@@ -15,6 +16,7 @@ sectors:
 
   banking:
     display_name: "Banking & Financial Services"
+    scoring_profile: balanced
     tickers:
       - HDFCBANK.NS
       - ICICIBANK.NS
@@ -24,6 +26,7 @@ sectors:
 
   energy:
     display_name: "Energy & Power"
+    scoring_profile: mature
     tickers:
       - RELIANCE.NS
       - NTPC.NS
@@ -33,6 +36,7 @@ sectors:
 
   infrastructure:
     display_name: "Infrastructure & Capital Goods"
+    scoring_profile: mature
     tickers:
       - LT.NS
       - ADANIPORTS.NS
@@ -41,17 +45,38 @@ sectors:
 
   pharma:
     display_name: "Pharmaceuticals"
+    scoring_profile: growth
     tickers:
       - SUNPHARMA.NS
       - DRREDDY.NS
       - CIPLA.NS
       - DIVISLAB.NS
 
-# Scoring weights - tune without touching agent code
+# Scoring weight PROFILES - a sector references one via `scoring_profile` above.
+# Add a new profile here, or a new sector-specific override, without touching code.
+#
+#   mature:   established, low-growth, stable-margin businesses (utilities, energy
+#             incumbents) - growth is naturally low for these, so don't penalize
+#             them for it as heavily as a growth-sector stock.
+#   growth:   sectors where revenue growth trajectory is the main thing that
+#             differentiates winners (IT, pharma).
+#   balanced: everything else / no strong prior (banking, diversified sectors).
 scoring:
-  weights:
-    fundamental_score: 0.5
-    peer_relative_value: 0.2
-    macro_signal: 0.15
-    revenue_growth_trend: 0.15
-  shortlist_threshold: 0.7
+  default_profile: balanced
+  profiles:
+    balanced:
+      fundamental_score: 0.40
+      peer_relative_value: 0.20
+      macro_signal: 0.15
+      revenue_growth_trend: 0.25
+    mature:
+      fundamental_score: 0.45
+      peer_relative_value: 0.25
+      macro_signal: 0.15
+      revenue_growth_trend: 0.15
+    growth:
+      fundamental_score: 0.30
+      peer_relative_value: 0.15
+      macro_signal: 0.15
+      revenue_growth_trend: 0.40
+  shortlist_threshold: 0.65
