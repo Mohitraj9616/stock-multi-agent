@@ -47,9 +47,26 @@ stock_agent/
   typed `FundamentalFetchError`, not an exception — mirrors the dead-letter-queue
   pattern instead of failing the whole pipeline over one bad record.
 
+## Macro / Government Policy Agent (RAG)
+
+1. Copy `.env.example` to `.env` and add your `OPENAI_API_KEY`
+2. Drop policy PDFs/txt files into `policy_corpus/<sector_key>/` (see `policy_corpus/README.md`)
+3. Ingest them into the local Chroma vector store:
+   ```bash
+   python data/ingest_policy_docs.py
+   ```
+4. Test the agent against a sector:
+   ```bash
+   python run_macro_agent.py --sector energy
+   ```
+
+The agent only reasons over retrieved excerpts — it never uses the LLM's general
+knowledge for policy claims, and defaults to a "neutral" signal if no relevant
+documents are found, rather than guessing.
+
 ## Next steps
 
-1. Run this against real data, sanity-check the numbers for a few known stocks
-2. Add the macro/government-policy RAG agent (separate corpus, separate module)
+1. ~~Run fundamentals fetcher against real data~~ ✅ done
+2. ~~Add the macro/government-policy RAG agent~~ ✅ done
 3. Build the LangGraph state machine wiring fundamental + macro + scoring together
 4. Add the technical analysis agent (entry/exit points)
