@@ -20,6 +20,9 @@ from langchain_community.document_loaders import PyPDFLoader, TextLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_openai import OpenAIEmbeddings
 from langchain_chroma import Chroma
+from dotenv import load_dotenv
+
+load_dotenv()
 
 CORPUS_DIR = Path(__file__).parent.parent / "policy_corpus"
 CHROMA_DIR = Path(__file__).parent.parent / ".chroma_db"

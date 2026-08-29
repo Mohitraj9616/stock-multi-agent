@@ -64,9 +64,29 @@ The agent only reasons over retrieved excerpts — it never uses the LLM's gener
 knowledge for policy claims, and defaults to a "neutral" signal if no relevant
 documents are found, rather than guessing.
 
+## Full Pipeline (LangGraph)
+
+Runs fundamentals + macro signal + composite scoring together, fanning out
+fundamentals and macro as parallel branches that both feed into scoring:
+
+```bash
+python run_pipeline.py --sector energy
+```
+
+This prints every stock in the sector with its component scores
+(fundamental, peer-relative-value, revenue-growth-trend, macro) and the
+weighted composite score, and flags which stocks cross the shortlist
+threshold (both configurable in `config/sectors.yaml`).
+
+All scoring math is deterministic — no LLM call in `graphs/nodes.py`'s
+`score_node`. The LLM is only used inside the macro agent, to interpret
+retrieved policy excerpts — never to invent a numeric score.
+
 ## Next steps
 
 1. ~~Run fundamentals fetcher against real data~~ ✅ done
 2. ~~Add the macro/government-policy RAG agent~~ ✅ done
-3. Build the LangGraph state machine wiring fundamental + macro + scoring together
+3. ~~Build the LangGraph state machine wiring fundamental + macro + scoring together~~ ✅ done
 4. Add the technical analysis agent (entry/exit points)
+5. Build the dashboard (current/entry/exit price, % growth, timeframe, reasoning)
+6. Broker integration (Kite Connect / Upstox) + paper trading mode
