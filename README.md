@@ -105,11 +105,51 @@ A `min_quality_floor` applies regardless of mode — a stock is never shortliste
 
 **Known limitation:** `debug_yfinance_fields.py <ticker>` is a standalone diagnostic script — run it any time a metric looks suspiciously absent, to check whether `yfinance` actually supports that field for NSE before assuming it's a per-stock data problem.
 
+## Technical Analysis Agent (entry/exit points)
+
+Runs automatically as the final graph step, but **only on shortlisted stocks** — no point computing entry/exit levels for stocks that already failed fundamentals + macro.
+
+- `data/technical_indicators.py` — RSI(14), MACD, SMA-50/200, Bollinger Bands, and support/resistance (recent swing low/high) computed via the `ta` library against real OHLCV data from `yfinance`. Fully deterministic.
+- `data/entry_exit_calculator.py` — computes entry price, target, stop-loss, expected growth %, and risk:reward ratio from support/resistance and a fixed minimum 1.5:1 risk-reward ratio. **Pure arithmetic — the LLM never generates a price.** If price is near support, support becomes the entry (disciplined entry); otherwise current price is used (momentum entry). Target extends past resistance if resistance alone wouldn't clear the minimum risk-reward ratio.
+- `agents/technical_agent.py` — the *only* place an LLM touches this data, and its job is strictly confluence interpretation (do RSI/MACD/moving averages agree with each other?) and plain-language reasoning — never a price.
+
+`suggested_timeframe` is a rough heuristic based on the *size* of the expected move, not a timing prediction — treat it as "roughly how long this kind of move usually takes to play out," not a forecast.
+
+```bash
+python run_pipeline.py --sector energy
+```
+
+now prints entry/exit levels and technical reasoning for every shortlisted stock, underneath the fundamentals/macro table.
+
+## Dashboard (Streamlit)
+
+The dashboard reads from a **static exported JSON file**, not the live pipeline — so opening/refreshing it doesn't re-run fundamentals fetches or burn OpenAI API calls every time. Re-run the export whenever you want fresh numbers.
+
+```bash
+# 1. Generate/refresh the data (runs fundamentals + macro + scoring, skips
+#    technical analysis - not needed for this view yet, and skipping it
+#    keeps this fast and cheap)
+python export_dashboard_data.py                 # all sectors
+python export_dashboard_data.py --sector energy # just one
+
+# 2. Launch the dashboard
+streamlit run dashboard/app.py
+```
+
+This opens in your browser at `localhost:8501` — nothing to host, no cost beyond what you already pay for OpenAI/data calls during export.
+
+**Views:**
+- **All Sectors Overview** — every sector's top pick, shortlist count, and macro signal at a glance
+- **Per-sector view** — macro signal + reasoning, composite score bar chart (shortlisted stocks highlighted green), a component-score breakdown (fundamental/peer-value/growth/macro side by side per stock), and a full fundamentals table with shortlisted rows highlighted
+
+`run_pipeline.py` also now supports `--no-technical` if you want the CLI table without waiting on/paying for the technical analysis agent.
+
 ## Next steps
 
 1. ~~Run fundamentals fetcher against real data~~ ✅ done
 2. ~~Add the macro/government-policy RAG agent~~ ✅ done
 3. ~~Build the LangGraph state machine wiring fundamental + macro + scoring together~~ ✅ done
-4. Add the technical analysis agent (entry/exit points)
-5. Build the dashboard (current/entry/exit price, % growth, timeframe, reasoning)
-6. Broker integration (Kite Connect / Upstox) + paper trading mode
+4. ~~Add the technical analysis agent (entry/exit points)~~ ✅ done (built, currently paused)
+5. ~~Build the fundamentals+macro dashboard~~ ✅ done
+6. Revisit technical analysis / entry-exit refinement once shortlist quality is validated
+7. Broker integration (Kite Connect / Upstox) + paper trading mode
