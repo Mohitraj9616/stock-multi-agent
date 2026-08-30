@@ -15,8 +15,14 @@ v2 changes from the first pass:
 from models.fundamentals import FundamentalMetrics, PeerComparison
 
 # Required fields for a "complete" fundamentals record - used for the
-# data-completeness penalty. Extend this list if you add more fetched fields.
-REQUIRED_FIELDS = ["eps", "pe_ratio", "revenue_growth_yoy", "net_profit_margin", "roe"]
+# data-completeness penalty. NOTE: ROE is deliberately excluded here.
+# yfinance does not provide returnOnEquity/returnOnAssets at all for NSE
+# tickers (confirmed: the key is absent from the response, not null) -
+# that's a data-source limitation affecting every NSE stock equally, not
+# a per-stock data-quality signal, so it shouldn't be penalized as one.
+# Revisit if you switch to a data source that reliably provides ROE for
+# NSE (or compute it manually from balance-sheet net income / equity).
+REQUIRED_FIELDS = ["eps", "pe_ratio", "revenue_growth_yoy", "net_profit_margin"]
 
 
 def data_completeness(metrics: FundamentalMetrics) -> float:
@@ -27,20 +33,21 @@ def data_completeness(metrics: FundamentalMetrics) -> float:
 
 def score_fundamentals(metrics: FundamentalMetrics) -> float:
     """
-    Quality score from EPS sign, net margin, and ROE.
-    EPS stays binary (positive/negative) since the absolute value isn't
-    comparable across stocks at different price levels - margin and ROE
-    carry the real signal here.
+    Quality score from EPS sign and net margin.
+
+    ROE is deliberately NOT included here - yfinance doesn't provide it
+    for NSE tickers at all (confirmed via debug_yfinance_fields.py: the
+    key is entirely absent from the API response, not just null). If you
+    later add a data source that reliably reports ROE for NSE (or compute
+    it manually from balance-sheet financials), reintroduce it as a third
+    weighted component here.
     """
     eps_score = 1.0 if (metrics.eps is not None and metrics.eps > 0) else 0.0
 
     # Net margin: 0% -> 0.0, 20%+ -> 1.0, linear
     margin_score = _linear_scale(metrics.net_profit_margin, low=0, high=20)
 
-    # ROE: 0% -> 0.0, 20%+ -> 1.0, linear. 20% ROE is a common "excellent" threshold.
-    roe_score = _linear_scale(metrics.roe, low=0, high=20)
-
-    raw = (eps_score * 0.2) + (margin_score * 0.4) + (roe_score * 0.4)
+    raw = (eps_score * 0.25) + (margin_score * 0.75)
     return round(raw, 3)
 
 

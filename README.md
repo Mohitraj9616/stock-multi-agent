@@ -82,6 +82,21 @@ All scoring math is deterministic — no LLM call in `graphs/nodes.py`'s
 `score_node`. The LLM is only used inside the macro agent, to interpret
 retrieved policy excerpts — never to invent a numeric score.
 
+## Scoring Logic (v2 — refined)
+
+`data/scoring.py` computes four deterministic components per stock, no LLM involved:
+
+- **fundamental_score** — EPS sign (binary) + net margin, continuous 0–1. **ROE is deliberately excluded**: `yfinance` doesn't provide `returnOnEquity`/`returnOnAssets` for NSE tickers at all (confirmed via `debug_yfinance_fields.py` — the key is entirely absent, not null). Penalizing every stock equally for a data-source gap isn't a real signal; revisit if you add a source that reliably reports NSE ROE.
+- **peer_relative_value** — continuous function of P/E ÷ sector-average P/E (not bucketed — a stock 2% cheaper than peers no longer scores identically to one 40% cheaper)
+- **revenue_growth_trend** — continuous, floored at -10% YoY, capped at +25% YoY (moderate vs. severe decline are now distinguishable, instead of both flattening to 0)
+- **macro_score** — from the macro agent's qualitative signal
+
+These combine into a **composite_score** using weights from a **scoring profile** — `mature` (utilities/energy: growth weighted lower), `growth` (IT/pharma: growth weighted higher), or `balanced` (default). Each sector in `sectors.yaml` declares its `scoring_profile`; add new profiles or override a sector's profile without touching code.
+
+A **data-completeness penalty** scales the composite score down when the remaining fundamental fields (EPS, P/E, revenue growth, margin) are missing — floored at 0.3x. `data_completeness` is shown alongside the composite score in `run_pipeline.py`'s output table.
+
+**Known limitation:** `debug_yfinance_fields.py <ticker>` is a standalone diagnostic script — run it any time a metric looks suspiciously absent, to check whether `yfinance` actually supports that field for NSE before assuming it's a per-stock data problem.
+
 ## Next steps
 
 1. ~~Run fundamentals fetcher against real data~~ ✅ done
