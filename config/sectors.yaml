@@ -79,4 +79,21 @@ scoring:
       peer_relative_value: 0.15
       macro_signal: 0.15
       revenue_growth_trend: 0.40
-  shortlist_threshold: 0.65
+
+  # Shortlisting: which stocks actually make the cut, given their composite scores.
+  #
+  #   mode: "top_n"       -> take the best N stocks in the sector (by composite score)
+  #   mode: "percentile"  -> take stocks scoring at or above the given percentile
+  #                          of THIS RUN's own score distribution (adapts automatically
+  #                          as scoring logic evolves, unlike a fixed number)
+  #   mode: "threshold"   -> legacy fixed cutoff (the old behavior)
+  #
+  # min_quality_floor applies REGARDLESS of mode - a stock never gets shortlisted
+  # below this absolute score, even if it's top-N or top-percentile, so a weak
+  # sector doesn't force mediocre stocks into the shortlist just to fill slots.
+  shortlist:
+    mode: top_n
+    top_n: 3
+    percentile: 0.7          # used only when mode: percentile (top 30%)
+    min_quality_floor: 0.45
+  shortlist_threshold: 0.65  # used only when mode: threshold (legacy)

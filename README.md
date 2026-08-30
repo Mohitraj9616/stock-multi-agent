@@ -95,6 +95,14 @@ These combine into a **composite_score** using weights from a **scoring profile*
 
 A **data-completeness penalty** scales the composite score down when the remaining fundamental fields (EPS, P/E, revenue growth, margin) are missing — floored at 0.3x. `data_completeness` is shown alongside the composite score in `run_pipeline.py`'s output table.
 
+**Shortlisting** (`data/shortlisting.py`) is deliberately separate from scoring — scoring answers "how good is this stock", shortlisting answers "given this run's scores, which ones make the cut". Configured per-mode in `sectors.yaml`:
+
+- `mode: top_n` (current default) — best N stocks in the sector by composite score
+- `mode: percentile` — stocks scoring at or above a percentile of *this run's own* distribution, so the cutoff self-adjusts as scoring logic evolves instead of going stale like a fixed number
+- `mode: threshold` — legacy fixed cutoff
+
+A `min_quality_floor` applies regardless of mode — a stock is never shortlisted below this absolute score, even if it's technically top-N, so a weak sector doesn't force mediocre stocks into the shortlist just to fill slots.
+
 **Known limitation:** `debug_yfinance_fields.py <ticker>` is a standalone diagnostic script — run it any time a metric looks suspiciously absent, to check whether `yfinance` actually supports that field for NSE before assuming it's a per-stock data problem.
 
 ## Next steps

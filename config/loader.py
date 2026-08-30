@@ -26,7 +26,7 @@ def get_all_sectors() -> dict:
 
 def get_scoring_weights(sector_key: str = None) -> dict:
     """
-    Returns the weight dict + shortlist_threshold for a sector.
+    Returns the weight dict + shortlist config for a sector.
     If sector_key is given, resolves that sector's `scoring_profile`
     (falling back to `default_profile` if the sector doesn't specify one).
     If sector_key is omitted, returns the default profile's weights.
@@ -46,5 +46,6 @@ def get_scoring_weights(sector_key: str = None) -> dict:
     return {
         "weights": weights,
         "profile_used": profile_name,
-        "shortlist_threshold": scoring_config["shortlist_threshold"],
+        "shortlist": scoring_config["shortlist"],
+        "shortlist_threshold": scoring_config["shortlist_threshold"],  # legacy, used only in "threshold" mode
     }

@@ -17,6 +17,7 @@ from data.scoring import (
     score_revenue_growth,
     apply_completeness_penalty,
 )
+from data.shortlisting import apply_shortlist
 from agents.macro_agent import get_macro_signal
 from models.fundamentals import FundamentalMetrics
 from graphs.state import PipelineState, ScoredStock
@@ -53,7 +54,6 @@ def score_node(state: PipelineState) -> dict:
     """
     scoring_config = get_scoring_weights(state["sector"])
     weights = scoring_config["weights"]
-    threshold = scoring_config["shortlist_threshold"]
     logger.info(f"Using scoring profile '{scoring_config['profile_used']}' for sector '{state['sector']}'")
 
     macro_score = state["macro_signal"].to_numeric() if state.get("macro_signal") else 0.0
@@ -86,12 +86,13 @@ def score_node(state: PipelineState) -> dict:
             macro_score=macro_score,
             data_completeness=completeness,
             composite_score=composite,
-            shortlisted=composite >= threshold,
+            shortlisted=False,  # resolved below by apply_shortlist, per the sector's configured mode
             metrics=metrics,
             peer_comparison=peer_comparison,
         ))
 
     scored.sort(key=lambda s: s["composite_score"], reverse=True)
+    scored = apply_shortlist(scored, scoring_config["shortlist"], scoring_config["shortlist_threshold"])
     shortlist = [s for s in scored if s["shortlisted"]]
 
     return {"scored_stocks": scored, "shortlist": shortlist}

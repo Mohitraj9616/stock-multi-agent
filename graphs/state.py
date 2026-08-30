@@ -27,7 +27,7 @@ class ScoredStock(TypedDict):
 class PipelineState(TypedDict, total=False):
     sector: str
     tickers: list[str]
-
+    
     fundamentals_results: list  # list[FundamentalMetrics | FundamentalFetchError]
     macro_signal: Optional[MacroSignal]
 
