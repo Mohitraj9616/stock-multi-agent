@@ -140,16 +140,23 @@ This opens in your browser at `localhost:8501` — nothing to host, no cost beyo
 
 **Views:**
 - **All Sectors Overview** — every sector's top pick, shortlist count, and macro signal at a glance
-- **Per-sector view** — macro signal + reasoning, composite score bar chart (shortlisted stocks highlighted green), a component-score breakdown (fundamental/peer-value/growth/macro side by side per stock), and a full fundamentals table with shortlisted rows highlighted
+- **Per-sector view** — macro signal + reasoning, composite score bar chart (shortlisted stocks highlighted green), a component-score breakdown (fundamental/peer-value/growth/macro side by side per stock), a full fundamentals table with shortlisted rows highlighted, and a **"Why These Scores?" explainability section** — an expandable panel per stock showing exactly which factors drove its score and by how much
 
 `run_pipeline.py` also now supports `--no-technical` if you want the CLI table without waiting on/paying for the technical analysis agent.
 
+## Explainability (`data/explainability.py`)
+
+Every composite score has a fully traceable explanation, generated **deterministically - no extra LLM call, no added cost or hallucination risk**. Each bullet ties directly to a real computed number (e.g. "P/E is 32.6% below sector average"), and the contribution table shows the literal arithmetic: `score x weight = contribution` for each of the four components, summing to the composite score. If data was incomplete, the completeness penalty is shown explicitly rather than hidden.
+
+The only LLM-generated text surfaced here is the macro agent's *reasoning* (quoted, not regenerated) - and that's clearly labeled as sourced from retrieved policy documents, not invented.
+
 ## Next steps
 
-1. ~~Run fundamentals fetcher against real data~~ ✅ done
-2. ~~Add the macro/government-policy RAG agent~~ ✅ done
-3. ~~Build the LangGraph state machine wiring fundamental + macro + scoring together~~ ✅ done
-4. ~~Add the technical analysis agent (entry/exit points)~~ ✅ done (built, currently paused)
-5. ~~Build the fundamentals+macro dashboard~~ ✅ done
-6. Revisit technical analysis / entry-exit refinement once shortlist quality is validated
-7. Broker integration (Kite Connect / Upstox) + paper trading mode
+1. ~~Run fundamentals fetcher against real data~~ done
+2. ~~Add the macro/government-policy RAG agent~~ done
+3. ~~Build the LangGraph state machine wiring fundamental + macro + scoring together~~ done
+4. ~~Add the technical analysis agent (entry/exit points)~~ done (built, currently paused)
+5. ~~Build the fundamentals+macro dashboard~~ done
+6. ~~Add score explainability~~ done
+7. Revisit technical analysis / entry-exit refinement once shortlist quality is validated
+8. Broker integration (Kite Connect / Upstox) + paper trading mode

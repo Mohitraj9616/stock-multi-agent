@@ -120,6 +120,41 @@ def render_sector_view(sector_data: dict):
         hide_index=True,
     )
 
+    # ---- Explainability: why did each stock score the way it did? ----
+    st.subheader("Why These Scores? — Full Breakdown")
+    st.caption(
+        "Every number below is computed directly from real data - no step here is generated "
+        "or guessed by an LLM. The macro signal's reasoning IS LLM-generated, but only from "
+        "retrieved policy documents (see the Macro Signal section above for sourcing)."
+    )
+
+    for _, row in df.iterrows():
+        explanation = row.get("explanation")
+        if not explanation:
+            continue
+
+        label = f"{'✅ ' if row['shortlisted'] else ''}{row['ticker']} — composite {row['composite_score']}"
+        with st.expander(label):
+            for bullet in explanation["bullets"]:
+                st.markdown(f"- {bullet}")
+
+            st.markdown(f"**Scoring profile used:** `{explanation['profile_used']}`")
+
+            contrib_df = pd.DataFrame(explanation["contributions"])
+            contrib_df.columns = ["Component", "Score (0-1)", "Weight", "Contribution to Composite"]
+            st.dataframe(contrib_df, use_container_width=True, hide_index=True)
+
+            raw = explanation["raw_composite_before_completeness_penalty"]
+            completeness = explanation["data_completeness"]
+            final = explanation["final_composite_score"]
+            if completeness < 1.0:
+                st.caption(
+                    f"Raw weighted sum: {raw} → scaled by data completeness ({int(completeness*100)}%) "
+                    f"→ final composite: {final}"
+                )
+            else:
+                st.caption(f"Weighted sum = final composite: {final} (all required data was available, no penalty applied)")
+
 
 def render_overview(data: dict):
     st.subheader("All Sectors Overview")
