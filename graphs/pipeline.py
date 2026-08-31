@@ -14,7 +14,6 @@ from graphs.nodes import (
     fetch_fundamentals_node,
     fetch_macro_node,
     score_node,
-    technical_analysis_node,
 )
 
 

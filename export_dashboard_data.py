@@ -1,204 +1,89 @@
+
 """
-Fundamentals + macro dashboard.
+Runs the fundamentals + macro + scoring pipeline (technical analysis
+skipped - not needed for the dashboard yet) across every configured
+sector, and saves the results to a JSON file.
 
-Reads dashboard_data/latest.json (produced by export_dashboard_data.py)
-- does NOT call yfinance, OpenAI, or the pipeline directly. This keeps
-the dashboard fast and free to open/refresh as often as you want; only
-re-run export_dashboard_data.py when you want fresh numbers.
+The dashboard reads THIS FILE, not the live pipeline - so opening the
+dashboard doesn't re-run fundamentals fetches or burn OpenAI API calls
+on the macro agent every time you look at it. Re-run this script
+whenever you want fresh data (e.g. once a day, or before a session).
 
-Run with:
-    streamlit run dashboard/app.py
+Usage:
+    python export_dashboard_data.py
+    python export_dashboard_data.py --sector energy   # just one sector
 """
 
+import argparse
 import json
+import datetime
 from pathlib import Path
-from datetime import datetime
+from dotenv import load_dotenv
 
-import streamlit as st
-import pandas as pd
-import plotly.express as px
-import plotly.graph_objects as go
+load_dotenv()
 
-DATA_PATH = Path(__file__).parent.parent / "dashboard_data" / "latest.json"
+from config.loader import get_all_sectors
+from graphs.pipeline import run_pipeline
 
-st.set_page_config(page_title="Stock Multi-Agent Dashboard", layout="wide")
-
-
-@st.cache_data
-def load_data():
-    if not DATA_PATH.exists():
-        return None
-    with open(DATA_PATH, "r") as f:
-        return json.load(f)
+OUTPUT_DIR = Path(__file__).parent / "dashboard_data"
+OUTPUT_PATH = OUTPUT_DIR / "latest.json"
 
 
-def macro_badge(signal: str) -> str:
-    colors = {
-        "strong_tailwind": "🟢 Strong Tailwind",
-        "mild_tailwind": "🟢 Mild Tailwind",
-        "neutral": "⚪ Neutral",
-        "mild_headwind": "🟠 Mild Headwind",
-        "strong_headwind": "🔴 Strong Headwind",
+def serialize_scored_stock(stock: dict) -> dict:
+    """Flatten a ScoredStock (which holds nested Pydantic models) into
+    plain JSON-serializable data."""
+    return {
+        "ticker": stock["ticker"],
+        "company_name": stock["company_name"],
+        "fundamental_score": stock["fundamental_score"],
+        "peer_relative_value": stock["peer_relative_value"],
+        "revenue_growth_trend": stock["revenue_growth_trend"],
+        "macro_score": stock["macro_score"],
+        "data_completeness": stock["data_completeness"],
+        "composite_score": stock["composite_score"],
+        "shortlisted": stock["shortlisted"],
+        "metrics": stock["metrics"].model_dump(mode="json"),
+        "peer_comparison": stock["peer_comparison"].model_dump(mode="json"),
     }
-    return colors.get(signal, signal)
 
 
-def render_sector_view(sector_data: dict):
-    macro = sector_data.get("macro_signal")
-    stocks = sector_data["stocks"]
+def export_sector(sector_key: str, display_name: str) -> dict:
+    print(f"  Running pipeline for {sector_key}...")
+    result = run_pipeline(sector_key, include_technical=False)
 
-    if not stocks:
-        st.warning("No stocks with data for this sector.")
-        return
-
-    df = pd.DataFrame(stocks)
-    df["pe_ratio"] = df["metrics"].apply(lambda m: m.get("pe_ratio"))
-    df["eps"] = df["metrics"].apply(lambda m: m.get("eps"))
-    df["revenue_growth_yoy"] = df["metrics"].apply(lambda m: m.get("revenue_growth_yoy"))
-    df["net_profit_margin"] = df["metrics"].apply(lambda m: m.get("net_profit_margin"))
-    df["market_cap"] = df["metrics"].apply(lambda m: m.get("market_cap"))
-    df["sector_avg_pe"] = df["peer_comparison"].apply(lambda p: p.get("sector_avg_pe"))
-    df["relative_valuation"] = df["peer_comparison"].apply(lambda p: p.get("relative_valuation"))
-
-    df = df.sort_values("composite_score", ascending=False)
-
-    # ---- Top row: macro signal + summary metrics ----
-    col1, col2, col3 = st.columns([2, 1, 1])
-    with col1:
-        if macro:
-            st.markdown(f"### Macro Signal: {macro_badge(macro['signal'])}")
-            st.caption(macro["reasoning"])
-            if macro.get("supporting_sources"):
-                st.caption(f"Sources: {', '.join(macro['supporting_sources'])}")
-    with col2:
-        st.metric("Stocks Analyzed", len(df))
-    with col3:
-        st.metric("Shortlisted", int(df["shortlisted"].sum()))
-
-    st.divider()
-
-    # ---- Composite score bar chart, shortlisted highlighted ----
-    st.subheader("Composite Scores")
-    fig = px.bar(
-        df, x="ticker", y="composite_score", color="shortlisted",
-        color_discrete_map={True: "#2ecc71", False: "#95a5a6"},
-        labels={"composite_score": "Composite Score", "ticker": "", "shortlisted": "Shortlisted"},
-        text="composite_score",
-    )
-    fig.update_traces(texttemplate="%{text:.3f}", textposition="outside")
-    fig.update_layout(showlegend=True, yaxis_range=[0, 1.05])
-    st.plotly_chart(fig, use_container_width=True)
-
-    # ---- Component score breakdown ----
-    st.subheader("Score Components")
-    component_cols = ["fundamental_score", "peer_relative_value", "revenue_growth_trend", "macro_score"]
-    melted = df.melt(id_vars="ticker", value_vars=component_cols, var_name="component", value_name="score")
-    fig2 = px.bar(
-        melted, x="ticker", y="score", color="component", barmode="group",
-        labels={"score": "Score (0-1)", "ticker": "", "component": "Component"},
-    )
-    st.plotly_chart(fig2, use_container_width=True)
-
-    # ---- Fundamentals table ----
-    st.subheader("Fundamentals")
-    display_df = df[[
-        "ticker", "company_name", "eps", "pe_ratio", "sector_avg_pe",
-        "relative_valuation", "revenue_growth_yoy", "net_profit_margin",
-        "composite_score", "shortlisted",
-    ]].copy()
-    display_df.columns = [
-        "Ticker", "Company", "EPS", "P/E", "Sector Avg P/E",
-        "Valuation", "Rev Growth YoY %", "Net Margin %",
-        "Composite Score", "Shortlisted",
-    ]
-    st.dataframe(
-        display_df.style.apply(
-            lambda row: ["background-color: #d4f7dc" if row["Shortlisted"] else "" for _ in row],
-            axis=1,
-        ),
-        use_container_width=True,
-        hide_index=True,
-    )
-
-
-def render_overview(data: dict):
-    st.subheader("All Sectors Overview")
-
-    rows = []
-    for sector_key, sector_data in data["sectors"].items():
-        stocks = sector_data["stocks"]
-        if not stocks:
-            continue
-        best = max(stocks, key=lambda s: s["composite_score"])
-        macro = sector_data.get("macro_signal")
-        rows.append({
-            "Sector": sector_data["display_name"],
-            "Stocks Analyzed": len(stocks),
-            "Shortlisted": sector_data["shortlist_count"],
-            "Top Pick": f"{best['ticker']} ({best['composite_score']:.3f})",
-            "Macro Signal": macro_badge(macro["signal"]) if macro else "—",
-        })
-
-    overview_df = pd.DataFrame(rows)
-    st.dataframe(overview_df, use_container_width=True, hide_index=True)
-
-    # Best stock per sector, compared
-    st.subheader("Top Pick per Sector")
-    best_rows = []
-    for sector_key, sector_data in data["sectors"].items():
-        if not sector_data["stocks"]:
-            continue
-        best = max(sector_data["stocks"], key=lambda s: s["composite_score"])
-        best_rows.append({
-            "sector": sector_data["display_name"],
-            "ticker": best["ticker"],
-            "composite_score": best["composite_score"],
-        })
-    if best_rows:
-        best_df = pd.DataFrame(best_rows)
-        fig = px.bar(
-            best_df, x="sector", y="composite_score", text="ticker",
-            labels={"composite_score": "Composite Score", "sector": ""},
-        )
-        fig.update_traces(textposition="outside")
-        fig.update_layout(yaxis_range=[0, 1.05])
-        st.plotly_chart(fig, use_container_width=True)
+    macro = result.get("macro_signal")
+    return {
+        "sector_key": sector_key,
+        "display_name": display_name,
+        "macro_signal": macro.model_dump(mode="json") if macro else None,
+        "stocks": [serialize_scored_stock(s) for s in result["scored_stocks"]],
+        "shortlist_count": len(result.get("shortlist", [])),
+    }
 
 
 def main():
-    st.title("📊 Stock Multi-Agent Dashboard")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--sector", help="Export just one sector instead of all configured sectors")
+    args = parser.parse_args()
 
-    data = load_data()
-    if data is None:
-        st.error(
-            f"No data found at `{DATA_PATH}`. Run `python export_dashboard_data.py` first."
-        )
-        return
+    all_sectors = get_all_sectors()
+    sectors_to_run = {args.sector: all_sectors[args.sector]} if args.sector else all_sectors
 
-    generated_at = datetime.fromisoformat(data["generated_at"])
-    st.caption(f"Data generated: {generated_at.strftime('%d %b %Y, %I:%M %p')}")
+    output = {
+        "generated_at": datetime.datetime.now().isoformat(),
+        "sectors": {},
+    }
 
-    sector_options = {"__overview__": "📋 All Sectors (Overview)"}
-    for key, sector_data in data["sectors"].items():
-        sector_options[key] = sector_data["display_name"]
+    print(f"Exporting dashboard data for {len(sectors_to_run)} sector(s)...\n")
+    for sector_key, sector_info in sectors_to_run.items():
+        output["sectors"][sector_key] = export_sector(sector_key, sector_info["display_name"])
 
-    selected = st.sidebar.selectbox(
-        "Sector",
-        options=list(sector_options.keys()),
-        format_func=lambda k: sector_options[k],
-    )
+    OUTPUT_DIR.mkdir(exist_ok=True)
+    with open(OUTPUT_PATH, "w") as f:
+        json.dump(output, f, indent=2)
 
-    st.sidebar.divider()
-    st.sidebar.caption(
-        "Data is static - reflects the last time `export_dashboard_data.py` was run. "
-        "Re-run that script to refresh, then reload this page."
-    )
-
-    if selected == "__overview__":
-        render_overview(data)
-    else:
-        st.header(sector_options[selected])
-        render_sector_view(data["sectors"][selected])
+    print(f"\nSaved dashboard data -> {OUTPUT_PATH}")
+    print("Run the dashboard with: streamlit run dashboard/app.py")
 
 
 if __name__ == "__main__":

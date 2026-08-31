@@ -1,0 +1,978 @@
+{
+  "generated_at": "2026-08-31T11:58:27.775097",
+  "sectors": {
+    "it_services": {
+      "sector_key": "it_services",
+      "display_name": "IT Services",
+      "macro_signal": {
+        "sector": "it_services",
+        "signal": "strong_tailwind",
+        "reasoning": "The policy measures outlined, including the grouping of IT services under a single category, the introduction of a common safe harbour margin, and the significant tax holiday for foreign cloud service providers, are designed to enhance the growth and stability of the IT services sector. Additionally, the projected growth in cloud data centre capacity and the substantial investments in AI infrastructure indicate a robust future for the sector, positioning India as a competitive player in the global digital economy.",
+        "supporting_sources": [
+          "Press Note Details_ Press Information Bureau.pdf"
+        ],
+        "as_of_date": "2026-08-31"
+      },
+      "stocks": [
+        {
+          "ticker": "TCS.NS",
+          "company_name": "Tata Consultancy Services Limited",
+          "fundamental_score": 0.927,
+          "peer_relative_value": 0.622,
+          "revenue_growth_trend": 0.683,
+          "macro_score": 1.0,
+          "data_completeness": 1.0,
+          "composite_score": 0.795,
+          "shortlisted": true,
+          "metrics": {
+            "ticker": "TCS.NS",
+            "company_name": "Tata Consultancy Services Limited",
+            "sector": "it_services",
+            "industry": "Information Technology Services",
+            "eps": 137.71,
+            "pe_ratio": 16.884756,
+            "revenue_growth_yoy": 13.9,
+            "net_profit_margin": 18.05,
+            "roe": 47.74,
+            "market_cap": 8412776628224.0,
+            "as_of_date": "2026-08-31",
+            "source": "yfinance"
+          },
+          "peer_comparison": {
+            "ticker": "TCS.NS",
+            "sector": "it_services",
+            "peer_tickers": [
+              "INFY.NS",
+              "HCLTECH.NS",
+              "WIPRO.NS",
+              "TECHM.NS"
+            ],
+            "sector_avg_pe": 19.24,
+            "sector_avg_net_margin": 12.98,
+            "pe_vs_sector_ratio": 0.878,
+            "relative_valuation": "fair"
+          }
+        },
+        {
+          "ticker": "WIPRO.NS",
+          "company_name": "Wipro Limited",
+          "fundamental_score": 0.772,
+          "peer_relative_value": 0.794,
+          "revenue_growth_trend": 0.589,
+          "macro_score": 1.0,
+          "data_completeness": 1.0,
+          "composite_score": 0.736,
+          "shortlisted": true,
+          "metrics": {
+            "ticker": "WIPRO.NS",
+            "company_name": "Wipro Limited",
+            "sector": "it_services",
+            "industry": "Information Technology Services",
+            "eps": 12.59,
+            "pe_ratio": 14.076251,
+            "revenue_growth_yoy": 10.6,
+            "net_profit_margin": 13.92,
+            "roe": 16.13,
+            "market_cap": 1753196003328.0,
+            "as_of_date": "2026-08-31",
+            "source": "yfinance"
+          },
+          "peer_comparison": {
+            "ticker": "WIPRO.NS",
+            "sector": "it_services",
+            "peer_tickers": [
+              "TCS.NS",
+              "INFY.NS",
+              "HCLTECH.NS",
+              "TECHM.NS"
+            ],
+            "sector_avg_pe": 19.94,
+            "sector_avg_net_margin": 14.02,
+            "pe_vs_sector_ratio": 0.706,
+            "relative_valuation": "undervalued"
+          }
+        },
+        {
+          "ticker": "INFY.NS",
+          "company_name": "Infosys Limited",
+          "fundamental_score": 0.864,
+          "peer_relative_value": 0.768,
+          "revenue_growth_trend": 0.369,
+          "macro_score": 1.0,
+          "data_completeness": 1.0,
+          "composite_score": 0.672,
+          "shortlisted": true,
+          "metrics": {
+            "ticker": "INFY.NS",
+            "company_name": "Infosys Limited",
+            "sector": "it_services",
+            "industry": "Information Technology Services",
+            "eps": 77.33,
+            "pe_ratio": 14.524763,
+            "revenue_growth_yoy": 2.9,
+            "net_profit_margin": 16.37,
+            "roe": 32.0,
+            "market_cap": 4549296259072.0,
+            "as_of_date": "2026-08-31",
+            "source": "yfinance"
+          },
+          "peer_comparison": {
+            "ticker": "INFY.NS",
+            "sector": "it_services",
+            "peer_tickers": [
+              "TCS.NS",
+              "HCLTECH.NS",
+              "WIPRO.NS",
+              "TECHM.NS"
+            ],
+            "sector_avg_pe": 19.83,
+            "sector_avg_net_margin": 13.41,
+            "pe_vs_sector_ratio": 0.732,
+            "relative_valuation": "undervalued"
+          }
+        },
+        {
+          "ticker": "TECHM.NS",
+          "company_name": "Tech Mahindra Limited",
+          "fundamental_score": 0.576,
+          "peer_relative_value": 0.0,
+          "revenue_growth_trend": 0.791,
+          "macro_score": 1.0,
+          "data_completeness": 1.0,
+          "composite_score": 0.639,
+          "shortlisted": false,
+          "metrics": {
+            "ticker": "TECHM.NS",
+            "company_name": "Tech Mahindra Limited",
+            "sector": "it_services",
+            "industry": "Information Technology Services",
+            "eps": 57.76,
+            "pe_ratio": 27.932827,
+            "revenue_growth_yoy": 17.7,
+            "net_profit_margin": 8.68,
+            "roe": null,
+            "market_cap": 1429308047360.0,
+            "as_of_date": "2026-08-31",
+            "source": "yfinance"
+          },
+          "peer_comparison": {
+            "ticker": "TECHM.NS",
+            "sector": "it_services",
+            "peer_tickers": [
+              "TCS.NS",
+              "INFY.NS",
+              "HCLTECH.NS",
+              "WIPRO.NS"
+            ],
+            "sector_avg_pe": 16.48,
+            "sector_avg_net_margin": 15.33,
+            "pe_vs_sector_ratio": 1.695,
+            "relative_valuation": "overvalued"
+          }
+        },
+        {
+          "ticker": "HCLTECH.NS",
+          "company_name": "HCL Technologies Limited",
+          "fundamental_score": 0.737,
+          "peer_relative_value": 0.387,
+          "revenue_growth_trend": 0.371,
+          "macro_score": 1.0,
+          "data_completeness": 1.0,
+          "composite_score": 0.578,
+          "shortlisted": false,
+          "metrics": {
+            "ticker": "HCLTECH.NS",
+            "company_name": "HCL Technologies Limited",
+            "sector": "it_services",
+            "industry": "Information Technology Services",
+            "eps": 64.23,
+            "pe_ratio": 20.429705,
+            "revenue_growth_yoy": 3.0,
+            "net_profit_margin": 12.97,
+            "roe": 24.07,
+            "market_cap": 3550506909696.0,
+            "as_of_date": "2026-08-31",
+            "source": "yfinance"
+          },
+          "peer_comparison": {
+            "ticker": "HCLTECH.NS",
+            "sector": "it_services",
+            "peer_tickers": [
+              "TCS.NS",
+              "INFY.NS",
+              "WIPRO.NS",
+              "TECHM.NS"
+            ],
+            "sector_avg_pe": 18.35,
+            "sector_avg_net_margin": 14.26,
+            "pe_vs_sector_ratio": 1.113,
+            "relative_valuation": "fair"
+          }
+        }
+      ],
+      "shortlist_count": 3
+    },
+    "banking": {
+      "sector_key": "banking",
+      "display_name": "Banking & Financial Services",
+      "macro_signal": {
+        "sector": "banking",
+        "signal": "mild_tailwind",
+        "reasoning": "The excerpts indicate that the financial parameters for Scheduled Commercial Banks (SCBs) remain healthy, with robust credit growth across various sectors, including MSMEs and corporates. Additionally, measures to enhance transparency in lending rates and the resumption of licensing for Urban Cooperative Banks (UCBs) suggest a supportive regulatory environment that could foster further growth in the banking sector.",
+        "supporting_sources": [
+          "PR9257E0CB4D769F24658B0AB41428CA46F97.pdf",
+          "02MPS25082026C609EC625D5B451DB7193681DDF2E98E.pdf",
+          "01GS25082026846A7C09827B454AAB228B570F3606AF.pdf"
+        ],
+        "as_of_date": "2026-08-31"
+      },
+      "stocks": [
+        {
+          "ticker": "SBIN.NS",
+          "company_name": "State Bank of India",
+          "fundamental_score": 1.0,
+          "peer_relative_value": 0.857,
+          "revenue_growth_trend": 0.58,
+          "macro_score": 0.75,
+          "data_completeness": 1.0,
+          "composite_score": 0.829,
+          "shortlisted": true,
+          "metrics": {
+            "ticker": "SBIN.NS",
+            "company_name": "State Bank of India",
+            "sector": "banking",
+            "industry": "Banks - Regional",
+            "eps": 93.54,
+            "pe_ratio": 11.143896,
+            "revenue_growth_yoy": 10.3,
+            "net_profit_margin": 22.38,
+            "roe": 15.18,
+            "market_cap": 9621995520000.0,
+            "as_of_date": "2026-08-31",
+            "source": "yfinance"
+          },
+          "peer_comparison": {
+            "ticker": "SBIN.NS",
+            "sector": "banking",
+            "peer_tickers": [
+              "HDFCBANK.NS",
+              "ICICIBANK.NS",
+              "KOTAKBANK.NS",
+              "AXISBANK.NS"
+            ],
+            "sector_avg_pe": 17.34,
+            "sector_avg_net_margin": 29.7,
+            "pe_vs_sector_ratio": 0.643,
+            "relative_valuation": "undervalued"
+          }
+        },
+        {
+          "ticker": "AXISBANK.NS",
+          "company_name": "Axis Bank Limited",
+          "fundamental_score": 1.0,
+          "peer_relative_value": 0.639,
+          "revenue_growth_trend": 0.686,
+          "macro_score": 0.75,
+          "data_completeness": 1.0,
+          "composite_score": 0.812,
+          "shortlisted": true,
+          "metrics": {
+            "ticker": "AXISBANK.NS",
+            "company_name": "Axis Bank Limited",
+            "sector": "banking",
+            "industry": "Banks - Regional",
+            "eps": 88.8,
+            "pe_ratio": 14.256756,
+            "revenue_growth_yoy": 14.0,
+            "net_profit_margin": 36.03,
+            "roe": 13.35,
+            "market_cap": 3941162811392.0,
+            "as_of_date": "2026-08-31",
+            "source": "yfinance"
+          },
+          "peer_comparison": {
+            "ticker": "AXISBANK.NS",
+            "sector": "banking",
+            "peer_tickers": [
+              "HDFCBANK.NS",
+              "ICICIBANK.NS",
+              "SBIN.NS",
+              "KOTAKBANK.NS"
+            ],
+            "sector_avg_pe": 16.56,
+            "sector_avg_net_margin": 26.29,
+            "pe_vs_sector_ratio": 0.861,
+            "relative_valuation": "fair"
+          }
+        },
+        {
+          "ticker": "HDFCBANK.NS",
+          "company_name": "HDFC Bank Limited",
+          "fundamental_score": 1.0,
+          "peer_relative_value": 0.522,
+          "revenue_growth_trend": 0.76,
+          "macro_score": 0.75,
+          "data_completeness": 1.0,
+          "composite_score": 0.807,
+          "shortlisted": true,
+          "metrics": {
+            "ticker": "HDFCBANK.NS",
+            "company_name": "HDFC Bank Limited",
+            "sector": "banking",
+            "industry": "Banks - Regional",
+            "eps": 45.74,
+            "pe_ratio": 15.818757,
+            "revenue_growth_yoy": 16.6,
+            "net_profit_margin": 26.79,
+            "roe": 13.84,
+            "market_cap": 11150629535744.0,
+            "as_of_date": "2026-08-31",
+            "source": "yfinance"
+          },
+          "peer_comparison": {
+            "ticker": "HDFCBANK.NS",
+            "sector": "banking",
+            "peer_tickers": [
+              "ICICIBANK.NS",
+              "SBIN.NS",
+              "KOTAKBANK.NS",
+              "AXISBANK.NS"
+            ],
+            "sector_avg_pe": 16.17,
+            "sector_avg_net_margin": 28.6,
+            "pe_vs_sector_ratio": 0.978,
+            "relative_valuation": "fair"
+          }
+        },
+        {
+          "ticker": "KOTAKBANK.NS",
+          "company_name": "Kotak Mahindra Bank Limited",
+          "fundamental_score": 1.0,
+          "peer_relative_value": 0.107,
+          "revenue_growth_trend": 0.886,
+          "macro_score": 0.75,
+          "data_completeness": 1.0,
+          "composite_score": 0.755,
+          "shortlisted": false,
+          "metrics": {
+            "ticker": "KOTAKBANK.NS",
+            "company_name": "Kotak Mahindra Bank Limited",
+            "sector": "banking",
+            "industry": "Banks - Regional",
+            "eps": 20.38,
+            "pe_ratio": 20.792444,
+            "revenue_growth_yoy": 21.0,
+            "net_profit_margin": 28.47,
+            "roe": null,
+            "market_cap": 4215319298048.0,
+            "as_of_date": "2026-08-31",
+            "source": "yfinance"
+          },
+          "peer_comparison": {
+            "ticker": "KOTAKBANK.NS",
+            "sector": "banking",
+            "peer_tickers": [
+              "HDFCBANK.NS",
+              "ICICIBANK.NS",
+              "SBIN.NS",
+              "AXISBANK.NS"
+            ],
+            "sector_avg_pe": 14.93,
+            "sector_avg_net_margin": 28.18,
+            "pe_vs_sector_ratio": 1.393,
+            "relative_valuation": "overvalued"
+          }
+        },
+        {
+          "ticker": "ICICIBANK.NS",
+          "company_name": "ICICI Bank Limited",
+          "fundamental_score": 1.0,
+          "peer_relative_value": 0.307,
+          "revenue_growth_trend": 0.611,
+          "macro_score": 0.75,
+          "data_completeness": 1.0,
+          "composite_score": 0.727,
+          "shortlisted": false,
+          "metrics": {
+            "ticker": "ICICIBANK.NS",
+            "company_name": "ICICI Bank Limited",
+            "sector": "banking",
+            "industry": "Banks - Regional",
+            "eps": 77.4,
+            "pe_ratio": 18.485788,
+            "revenue_growth_yoy": 11.4,
+            "net_profit_margin": 27.53,
+            "roe": 16.07,
+            "market_cap": 10268316794880.0,
+            "as_of_date": "2026-08-31",
+            "source": "yfinance"
+          },
+          "peer_comparison": {
+            "ticker": "ICICIBANK.NS",
+            "sector": "banking",
+            "peer_tickers": [
+              "HDFCBANK.NS",
+              "SBIN.NS",
+              "KOTAKBANK.NS",
+              "AXISBANK.NS"
+            ],
+            "sector_avg_pe": 15.5,
+            "sector_avg_net_margin": 28.42,
+            "pe_vs_sector_ratio": 1.193,
+            "relative_valuation": "overvalued"
+          }
+        }
+      ],
+      "shortlist_count": 3
+    },
+    "energy": {
+      "sector_key": "energy",
+      "display_name": "Energy & Power",
+      "macro_signal": {
+        "sector": "energy",
+        "signal": "strong_tailwind",
+        "reasoning": "The excerpts indicate a strong commitment to enhancing energy security and stability, as well as significant investments in infrastructure, which are crucial for the energy sector. The proposed outlay of \u20b920,000 crore for Carbon Capture Utilization and Storage (CCUS) technologies further supports the development of sustainable energy solutions, indicating a proactive approach to addressing energy challenges.",
+        "supporting_sources": [
+          "budget_speech.pdf"
+        ],
+        "as_of_date": "2026-08-31"
+      },
+      "stocks": [
+        {
+          "ticker": "POWERGRID.NS",
+          "company_name": "Power Grid Corporation of India Limited",
+          "fundamental_score": 1.0,
+          "peer_relative_value": 0.749,
+          "revenue_growth_trend": 0.363,
+          "macro_score": 1.0,
+          "data_completeness": 1.0,
+          "composite_score": 0.842,
+          "shortlisted": true,
+          "metrics": {
+            "ticker": "POWERGRID.NS",
+            "company_name": "Power Grid Corporation of India Limited",
+            "sector": "energy",
+            "industry": "Utilities - Regulated Electric",
+            "eps": 20.43,
+            "pe_ratio": 12.946647,
+            "revenue_growth_yoy": 2.7,
+            "net_profit_margin": 33.8,
+            "roe": null,
+            "market_cap": 2460009627648.0,
+            "as_of_date": "2026-08-31",
+            "source": "yfinance"
+          },
+          "peer_comparison": {
+            "ticker": "POWERGRID.NS",
+            "sector": "energy",
+            "peer_tickers": [
+              "RELIANCE.NS",
+              "NTPC.NS",
+              "ONGC.NS",
+              "TATAPOWER.NS"
+            ],
+            "sector_avg_pe": 17.24,
+            "sector_avg_net_margin": 8.35,
+            "pe_vs_sector_ratio": 0.751,
+            "relative_valuation": "undervalued"
+          }
+        },
+        {
+          "ticker": "NTPC.NS",
+          "company_name": "NTPC Limited",
+          "fundamental_score": 0.794,
+          "peer_relative_value": 0.947,
+          "revenue_growth_trend": 0.514,
+          "macro_score": 1.0,
+          "data_completeness": 1.0,
+          "composite_score": 0.821,
+          "shortlisted": true,
+          "metrics": {
+            "ticker": "NTPC.NS",
+            "company_name": "NTPC Limited",
+            "sector": "energy",
+            "industry": "Utilities - Regulated Electric",
+            "eps": 32.71,
+            "pe_ratio": 9.951086,
+            "revenue_growth_yoy": 8.0,
+            "net_profit_margin": 14.53,
+            "roe": null,
+            "market_cap": 3156264878080.0,
+            "as_of_date": "2026-08-31",
+            "source": "yfinance"
+          },
+          "peer_comparison": {
+            "ticker": "NTPC.NS",
+            "sector": "energy",
+            "peer_tickers": [
+              "RELIANCE.NS",
+              "POWERGRID.NS",
+              "ONGC.NS",
+              "TATAPOWER.NS"
+            ],
+            "sector_avg_pe": 17.99,
+            "sector_avg_net_margin": 13.17,
+            "pe_vs_sector_ratio": 0.553,
+            "relative_valuation": "undervalued"
+          }
+        },
+        {
+          "ticker": "ONGC.NS",
+          "company_name": "Oil and Natural Gas Corporation Limited",
+          "fundamental_score": 0.482,
+          "peer_relative_value": 1.0,
+          "revenue_growth_trend": 1.0,
+          "macro_score": 1.0,
+          "data_completeness": 1.0,
+          "composite_score": 0.767,
+          "shortlisted": true,
+          "metrics": {
+            "ticker": "ONGC.NS",
+            "company_name": "Oil and Natural Gas Corporation Limited",
+            "sector": "energy",
+            "industry": "Oil & Gas Integrated",
+            "eps": 34.61,
+            "pe_ratio": 6.7356253,
+            "revenue_growth_yoy": 25.7,
+            "net_profit_margin": 6.18,
+            "roe": null,
+            "market_cap": 2932714766336.0,
+            "as_of_date": "2026-08-31",
+            "source": "yfinance"
+          },
+          "peer_comparison": {
+            "ticker": "ONGC.NS",
+            "sector": "energy",
+            "peer_tickers": [
+              "RELIANCE.NS",
+              "NTPC.NS",
+              "POWERGRID.NS",
+              "TATAPOWER.NS"
+            ],
+            "sector_avg_pe": 18.8,
+            "sector_avg_net_margin": 15.26,
+            "pe_vs_sector_ratio": 0.358,
+            "relative_valuation": "undervalued"
+          }
+        },
+        {
+          "ticker": "RELIANCE.NS",
+          "company_name": "Reliance Industries Limited",
+          "fundamental_score": 0.498,
+          "peer_relative_value": 0.0,
+          "revenue_growth_trend": 1.0,
+          "macro_score": 1.0,
+          "data_completeness": 1.0,
+          "composite_score": 0.524,
+          "shortlisted": false,
+          "metrics": {
+            "ticker": "RELIANCE.NS",
+            "company_name": "Reliance Industries Limited",
+            "sector": "energy",
+            "industry": "Oil & Gas Refining & Marketing",
+            "eps": 55.21,
+            "pe_ratio": 23.287447,
+            "revenue_growth_yoy": 29.7,
+            "net_profit_margin": 6.61,
+            "roe": null,
+            "market_cap": 17398698606592.0,
+            "as_of_date": "2026-08-31",
+            "source": "yfinance"
+          },
+          "peer_comparison": {
+            "ticker": "RELIANCE.NS",
+            "sector": "energy",
+            "peer_tickers": [
+              "NTPC.NS",
+              "POWERGRID.NS",
+              "ONGC.NS",
+              "TATAPOWER.NS"
+            ],
+            "sector_avg_pe": 14.66,
+            "sector_avg_net_margin": 15.15,
+            "pe_vs_sector_ratio": 1.589,
+            "relative_valuation": "overvalued"
+          }
+        },
+        {
+          "ticker": "TATAPOWER.NS",
+          "company_name": "The Tata Power Company Limited",
+          "fundamental_score": 0.478,
+          "peer_relative_value": 0.0,
+          "revenue_growth_trend": 0.446,
+          "macro_score": 1.0,
+          "data_completeness": 1.0,
+          "composite_score": 0.432,
+          "shortlisted": false,
+          "metrics": {
+            "ticker": "TATAPOWER.NS",
+            "company_name": "The Tata Power Company Limited",
+            "sector": "energy",
+            "industry": "Utilities - Independent Power Producers",
+            "eps": 12.07,
+            "pe_ratio": 28.997515,
+            "revenue_growth_yoy": 5.6,
+            "net_profit_margin": 6.09,
+            "roe": null,
+            "market_cap": 1118368825344.0,
+            "as_of_date": "2026-08-31",
+            "source": "yfinance"
+          },
+          "peer_comparison": {
+            "ticker": "TATAPOWER.NS",
+            "sector": "energy",
+            "peer_tickers": [
+              "RELIANCE.NS",
+              "NTPC.NS",
+              "POWERGRID.NS",
+              "ONGC.NS"
+            ],
+            "sector_avg_pe": 13.23,
+            "sector_avg_net_margin": 15.28,
+            "pe_vs_sector_ratio": 2.192,
+            "relative_valuation": "overvalued"
+          }
+        }
+      ],
+      "shortlist_count": 3
+    },
+    "infrastructure": {
+      "sector_key": "infrastructure",
+      "display_name": "Infrastructure & Capital Goods",
+      "macro_signal": {
+        "sector": "infrastructure",
+        "signal": "strong_tailwind",
+        "reasoning": "The government has significantly increased the Gross Budgetary Support for capital investment in Railways, from \u20b929,055 crore in 2013-14 to \u20b92.78 lakh crore in 2026-27, facilitating substantial investments in infrastructure development. Additionally, the PM Gati Shakti initiative aims to create a seamless multimodal transportation network, with substantial private investment mobilized and numerous projects evaluated, indicating a strong commitment to enhancing infrastructure capabilities.",
+        "supporting_sources": [
+          "doc20241012415101.pdf",
+          "Press Release Page _ Press Information Bureau.pdf"
+        ],
+        "as_of_date": "2026-08-31"
+      },
+      "stocks": [
+        {
+          "ticker": "ADANIPORTS.NS",
+          "company_name": "Adani Ports and Special Economic Zone Limited",
+          "fundamental_score": 1.0,
+          "peer_relative_value": 0.952,
+          "revenue_growth_trend": 0.817,
+          "macro_score": 1.0,
+          "data_completeness": 1.0,
+          "composite_score": 0.961,
+          "shortlisted": true,
+          "metrics": {
+            "ticker": "ADANIPORTS.NS",
+            "company_name": "Adani Ports and Special Economic Zone Limited",
+            "sector": "infrastructure",
+            "industry": "Marine Shipping",
+            "eps": 58.57,
+            "pe_ratio": 28.77753,
+            "revenue_growth_yoy": 18.6,
+            "net_profit_margin": 32.43,
+            "roe": null,
+            "market_cap": 3883322834944.0,
+            "as_of_date": "2026-08-31",
+            "source": "yfinance"
+          },
+          "peer_comparison": {
+            "ticker": "ADANIPORTS.NS",
+            "sector": "infrastructure",
+            "peer_tickers": [
+              "LT.NS",
+              "ULTRACEMCO.NS",
+              "SIEMENS.NS"
+            ],
+            "sector_avg_pe": 52.53,
+            "sector_avg_net_margin": 11.3,
+            "pe_vs_sector_ratio": 0.548,
+            "relative_valuation": "undervalued"
+          }
+        },
+        {
+          "ticker": "ULTRACEMCO.NS",
+          "company_name": "UltraTech Cement Limited",
+          "fundamental_score": 0.598,
+          "peer_relative_value": 0.692,
+          "revenue_growth_trend": 0.74,
+          "macro_score": 1.0,
+          "data_completeness": 1.0,
+          "composite_score": 0.703,
+          "shortlisted": true,
+          "metrics": {
+            "ticker": "ULTRACEMCO.NS",
+            "company_name": "UltraTech Cement Limited",
+            "sector": "infrastructure",
+            "industry": "Building Materials",
+            "eps": 289.73,
+            "pe_ratio": 39.543713,
+            "revenue_growth_yoy": 15.9,
+            "net_profit_margin": 9.29,
+            "roe": null,
+            "market_cap": 3370301521920.0,
+            "as_of_date": "2026-08-31",
+            "source": "yfinance"
+          },
+          "peer_comparison": {
+            "ticker": "ULTRACEMCO.NS",
+            "sector": "infrastructure",
+            "peer_tickers": [
+              "LT.NS",
+              "ADANIPORTS.NS",
+              "SIEMENS.NS"
+            ],
+            "sector_avg_pe": 48.94,
+            "sector_avg_net_margin": 19.01,
+            "pe_vs_sector_ratio": 0.808,
+            "relative_valuation": "undervalued"
+          }
+        },
+        {
+          "ticker": "SIEMENS.NS",
+          "company_name": "Siemens Limited",
+          "fundamental_score": 0.963,
+          "peer_relative_value": 0.0,
+          "revenue_growth_trend": 0.709,
+          "macro_score": 1.0,
+          "data_completeness": 1.0,
+          "composite_score": 0.69,
+          "shortlisted": true,
+          "metrics": {
+            "ticker": "SIEMENS.NS",
+            "company_name": "Siemens Limited",
+            "sector": "infrastructure",
+            "industry": "Specialty Industrial Machinery",
+            "eps": 47.43,
+            "pe_ratio": 84.933586,
+            "revenue_growth_yoy": 14.8,
+            "net_profit_margin": 19.02,
+            "roe": null,
+            "market_cap": 1434595885056.0,
+            "as_of_date": "2026-08-31",
+            "source": "yfinance"
+          },
+          "peer_comparison": {
+            "ticker": "SIEMENS.NS",
+            "sector": "infrastructure",
+            "peer_tickers": [
+              "LT.NS",
+              "ADANIPORTS.NS",
+              "ULTRACEMCO.NS"
+            ],
+            "sector_avg_pe": 33.81,
+            "sector_avg_net_margin": 15.77,
+            "pe_vs_sector_ratio": 2.512,
+            "relative_valuation": "overvalued"
+          }
+        },
+        {
+          "ticker": "LT.NS",
+          "company_name": "Larsen & Toubro Limited",
+          "fundamental_score": 0.459,
+          "peer_relative_value": 0.852,
+          "revenue_growth_trend": 0.517,
+          "macro_score": 1.0,
+          "data_completeness": 1.0,
+          "composite_score": 0.647,
+          "shortlisted": false,
+          "metrics": {
+            "ticker": "LT.NS",
+            "company_name": "Larsen & Toubro Limited",
+            "sector": "infrastructure",
+            "industry": "Engineering & Construction",
+            "eps": 120.56,
+            "pe_ratio": 33.120438,
+            "revenue_growth_yoy": 8.1,
+            "net_profit_margin": 5.59,
+            "roe": null,
+            "market_cap": 5493833596928.0,
+            "as_of_date": "2026-08-31",
+            "source": "yfinance"
+          },
+          "peer_comparison": {
+            "ticker": "LT.NS",
+            "sector": "infrastructure",
+            "peer_tickers": [
+              "ADANIPORTS.NS",
+              "ULTRACEMCO.NS",
+              "SIEMENS.NS"
+            ],
+            "sector_avg_pe": 51.08,
+            "sector_avg_net_margin": 20.25,
+            "pe_vs_sector_ratio": 0.648,
+            "relative_valuation": "undervalued"
+          }
+        }
+      ],
+      "shortlist_count": 3
+    },
+    "pharma": {
+      "sector_key": "pharma",
+      "display_name": "Pharmaceuticals",
+      "macro_signal": {
+        "sector": "pharma",
+        "signal": "neutral",
+        "reasoning": "The government is actively promoting self-reliance in the pharmaceutical sector through significant financial outlays, such as the \u20b9 15,000 crore for the PLI Scheme, which incentivizes the production of high-value medicines and aims to enhance manufacturing capabilities. Additionally, the establishment of Centres of Excellence and the promotion of research and innovation further support the sector's growth, indicating a strong commitment to bolstering the pharmaceutical industry in India.",
+        "supporting_sources": [
+          "Press Release Page _rmation Bureau.pdf",
+          "Press Release Page _ Press Information Bureau.pdf"
+        ],
+        "as_of_date": "2026-08-31"
+      },
+      "stocks": [
+        {
+          "ticker": "DIVISLAB.NS",
+          "company_name": "Divi's Laboratories Limited",
+          "fundamental_score": 1.0,
+          "peer_relative_value": 0.0,
+          "revenue_growth_trend": 1.0,
+          "macro_score": 0.5,
+          "data_completeness": 1.0,
+          "composite_score": 0.775,
+          "shortlisted": true,
+          "metrics": {
+            "ticker": "DIVISLAB.NS",
+            "company_name": "Divi's Laboratories Limited",
+            "sector": "pharma",
+            "industry": "Drug Manufacturers - Specialty & Generic",
+            "eps": 97.01,
+            "pe_ratio": 94.71188,
+            "revenue_growth_yoy": 27.8,
+            "net_profit_margin": 26.05,
+            "roe": null,
+            "market_cap": 2439125401600.0,
+            "as_of_date": "2026-08-31",
+            "source": "yfinance"
+          },
+          "peer_comparison": {
+            "ticker": "DIVISLAB.NS",
+            "sector": "pharma",
+            "peer_tickers": [
+              "SUNPHARMA.NS",
+              "DRREDDY.NS",
+              "CIPLA.NS"
+            ],
+            "sector_avg_pe": 33.94,
+            "sector_avg_net_margin": 14.07,
+            "pe_vs_sector_ratio": 2.791,
+            "relative_valuation": "overvalued"
+          }
+        },
+        {
+          "ticker": "SUNPHARMA.NS",
+          "company_name": "Sun Pharmaceutical Industries Limited",
+          "fundamental_score": 1.0,
+          "peer_relative_value": 0.776,
+          "revenue_growth_trend": 0.586,
+          "macro_score": 0.5,
+          "data_completeness": 1.0,
+          "composite_score": 0.726,
+          "shortlisted": true,
+          "metrics": {
+            "ticker": "SUNPHARMA.NS",
+            "company_name": "Sun Pharmaceutical Industries Limited",
+            "sector": "pharma",
+            "industry": "Drug Manufacturers - Specialty & Generic",
+            "eps": 50.32,
+            "pe_ratio": 38.225357,
+            "revenue_growth_yoy": 10.5,
+            "net_profit_margin": 20.19,
+            "roe": null,
+            "market_cap": 4615120617472.0,
+            "as_of_date": "2026-08-31",
+            "source": "yfinance"
+          },
+          "peer_comparison": {
+            "ticker": "SUNPHARMA.NS",
+            "sector": "pharma",
+            "peer_tickers": [
+              "DRREDDY.NS",
+              "CIPLA.NS",
+              "DIVISLAB.NS"
+            ],
+            "sector_avg_pe": 52.77,
+            "sector_avg_net_margin": 16.02,
+            "pe_vs_sector_ratio": 0.724,
+            "relative_valuation": "undervalued"
+          }
+        },
+        {
+          "ticker": "CIPLA.NS",
+          "company_name": "Cipla Limited",
+          "fundamental_score": 0.701,
+          "peer_relative_value": 0.873,
+          "revenue_growth_trend": 0.386,
+          "macro_score": 0.5,
+          "data_completeness": 1.0,
+          "composite_score": 0.571,
+          "shortlisted": true,
+          "metrics": {
+            "ticker": "CIPLA.NS",
+            "company_name": "Cipla Limited",
+            "sector": "pharma",
+            "industry": "Drug Manufacturers - Specialty & Generic",
+            "eps": 41.71,
+            "pe_ratio": 33.965477,
+            "revenue_growth_yoy": 3.5,
+            "net_profit_margin": 12.01,
+            "roe": null,
+            "market_cap": 1144493047808.0,
+            "as_of_date": "2026-08-31",
+            "source": "yfinance"
+          },
+          "peer_comparison": {
+            "ticker": "CIPLA.NS",
+            "sector": "pharma",
+            "peer_tickers": [
+              "SUNPHARMA.NS",
+              "DRREDDY.NS",
+              "DIVISLAB.NS"
+            ],
+            "sector_avg_pe": 54.19,
+            "sector_avg_net_margin": 18.75,
+            "pe_vs_sector_ratio": 0.627,
+            "relative_valuation": "undervalued"
+          }
+        },
+        {
+          "ticker": "DRREDDY.NS",
+          "company_name": "Dr. Reddy's Laboratories Limited",
+          "fundamental_score": 0.625,
+          "peer_relative_value": 0.967,
+          "revenue_growth_trend": 0.126,
+          "macro_score": 0.5,
+          "data_completeness": 1.0,
+          "composite_score": 0.458,
+          "shortlisted": false,
+          "metrics": {
+            "ticker": "DRREDDY.NS",
+            "company_name": "Dr. Reddy's Laboratories Limited",
+            "sector": "pharma",
+            "industry": "Drug Manufacturers - Specialty & Generic",
+            "eps": 39.7,
+            "pe_ratio": 29.642319,
+            "revenue_growth_yoy": -5.6,
+            "net_profit_margin": 10.0,
+            "roe": 8.84,
+            "market_cap": 980260552704.0,
+            "as_of_date": "2026-08-31",
+            "source": "yfinance"
+          },
+          "peer_comparison": {
+            "ticker": "DRREDDY.NS",
+            "sector": "pharma",
+            "peer_tickers": [
+              "SUNPHARMA.NS",
+              "CIPLA.NS",
+              "DIVISLAB.NS"
+            ],
+            "sector_avg_pe": 55.63,
+            "sector_avg_net_margin": 19.42,
+            "pe_vs_sector_ratio": 0.533,
+            "relative_valuation": "undervalued"
+          }
+        }
+      ],
+      "shortlist_count": 3
+    }
+  }
+}
